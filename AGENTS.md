@@ -18,3 +18,10 @@ Repositório: https://github.com/SaorCampos/clone-tabnews-ia
 - `npm run lint`: roda o ESLint (config em `eslint.config.mjs`)
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação sem alterar arquivos
+
+## Hook de pré-commit
+
+O Husky (`.husky/pre-commit`) roda o lint-staged nos arquivos em stage
+(config na chave `lint-staged` do `package.json`): `eslint --fix` e
+`prettier --write`. Correções automáticas entram no commit; erros de lint
+que não podem ser corrigidos (ou avisos) bloqueiam o commit.
