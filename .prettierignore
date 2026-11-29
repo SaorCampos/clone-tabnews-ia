@@ -1,0 +1,9 @@
+.next
+out
+build
+node_modules
+package-lock.json
+# Skills de terceiros: alterá-las quebraria o hash do skills-lock.json
+.agents
+.claude
+skills-lock.json
