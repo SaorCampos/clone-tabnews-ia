@@ -18,3 +18,9 @@ describe("GET /api/v1/status", () => {
     expect(database.opened_connections).toBe(1);
   });
 });
+
+describe("GET /api/v1/status (sem expect)", () => {
+  test("responde algo", async () => {
+    await fetch(`${baseUrl}/api/v1/status`);
+  });
+});
