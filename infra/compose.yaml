@@ -1,0 +1,15 @@
+services:
+  database:
+    container_name: "postgres-dev"
+    image: "postgres:19.0-alpine"
+    env_file:
+      - ../.env.development
+    ports:
+      - "5432:5432"
+    healthcheck:
+      # Usa TCP (-h localhost): durante a inicialização o Postgres só escuta
+      # no socket Unix, então isso só passa quando o banco está pronto de fato.
+      test: ["CMD", "pg_isready", "-h", "localhost", "-U", "local_user"]
+      interval: 1s
+      timeout: 3s
+      retries: 30

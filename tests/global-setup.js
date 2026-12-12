@@ -48,6 +48,10 @@ function stopServer(child) {
 }
 
 export default async function setup(project) {
+  // O `next start` roda em modo produção e não lê o `.env.development`;
+  // carregamos aqui para que o servidor (que herda o env) ache o banco local.
+  process.loadEnvFile(".env.development");
+
   const port = await getFreePort();
   const baseUrl = `http://localhost:${port}`;
 

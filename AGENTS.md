@@ -16,10 +16,15 @@ Repositório: https://github.com/SaorCampos/clone-tabnews-ia
 - `npm run build`: build de produção
 - `npm run start`: serve o build de produção
 - `npm test`: faz o build de produção, sobe o servidor (`next start`) numa
-  porta livre, roda os testes do Vitest (`tests/`) e desliga o servidor no fim
+  porta livre, roda os testes do Vitest (`tests/`) e desliga o servidor no fim. Precisa do
+  banco no ar (`npm run services:up`); o env vem do `.env.development`
 - `npm run lint`: roda o ESLint (config em `eslint.config.mjs`)
 - `npm run format`: formata os arquivos com o Prettier
 - `npm run format:check`: verifica a formatação sem alterar arquivos
+- `npm run services:up`: sobe o Postgres 19.0 local no Docker
+  (`infra/compose.yaml`, credenciais em `.env.development`)
+- `npm run services:stop`: para o container do Postgres
+- `npm run services:down`: remove o container do Postgres
 
 ## Hook de pré-commit
 
